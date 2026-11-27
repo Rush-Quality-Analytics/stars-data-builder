@@ -1,0 +1,26 @@
+year,item,value
+2026 actual,summary_score,0.579585516137423
+2026 actual,summary_recomputed_from_groups,0.5795855161374228
+2026 actual,summary_agrees,True
+2026 actual,peer_group,3) # of groups=5
+2026 actual,kmeans_star_before_Safety_rule,5.0
+2026 actual,final_star,5.0
+2026 actual,affected_by_Safety_rule,False
+2026 actual,peer-group 1-star cluster: n / min / max summary,140 / -2.6480 / -0.6935
+2026 actual,peer-group 2-star cluster: n / min / max summary,484 / -0.6905 / -0.2766
+2026 actual,peer-group 3-star cluster: n / min / max summary,710 / -0.2755 / 0.0626
+2026 actual,peer-group 4-star cluster: n / min / max summary,643 / 0.0634 / 0.4234
+2026 actual,peer-group 5-star cluster: n / min / max summary,300 / 0.4250 / 1.6561
+2027 predicted,summary_score,-0.0063563608133008
+2027 predicted,summary_recomputed_from_groups,-0.006356360813300876
+2027 predicted,summary_agrees,True
+2027 predicted,peer_group,3) # of groups=5
+2027 predicted,kmeans_star_before_Safety_rule,3.0
+2027 predicted,final_star,3.0
+2027 predicted,affected_by_Safety_rule,False
+2027 predicted,peer-group 1-star cluster: n / min / max summary,106 / -2.6438 / -0.7609
+2027 predicted,peer-group 2-star cluster: n / min / max summary,496 / -0.7556 / -0.2849
+2027 predicted,peer-group 3-star cluster: n / min / max summary,647 / -0.2833 / 0.0585
+2027 predicted,peer-group 4-star cluster: n / min / max summary,604 / 0.0600 / 0.4146
+2027 predicted,peer-group 5-star cluster: n / min / max summary,251 / 0.4162 / 1.7328
+2027 predicted,gap to lowest 4-star summary score,0.0663441097167171

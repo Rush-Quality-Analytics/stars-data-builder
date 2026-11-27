@@ -1,0 +1,12 @@
+item,value
+summary_score_recomputed_from_group_scores,-0.006356360813300876
+summary_score_in_Star_file,-0.0063563608133008
+summary_score_agrees,True
+groups_with_3_or_more_measures_recomputed,5
+Total_measure_group_cnt_in_Star_file,5
+MortSafe_Group_cnt_in_Star_file,2
+report_indicator_in_Star_file,1
+peer_group_in_Star_file,3) # of groups=5
+final_star_in_Star_file,3.0
+in_Hospitals_With_Star_Reduction_file,False
+kmeans_star_before_Safety_penalty,3.0
