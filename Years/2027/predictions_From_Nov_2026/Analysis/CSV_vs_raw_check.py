@@ -20,6 +20,7 @@ Output: prints a summary, and writes
 (header only if nothing is wrong).
 """
 
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -128,13 +129,28 @@ def clean_text(s):
     return s.str.replace('\t', '', regex=False).str.strip()
 
 
+def open_raw(path):
+    """Return a readable source for a raw Care Compare file that may be zipped
+    (<name>.csv.zip). Skips the hidden __MACOSX copy that Mac zips include."""
+    path = Path(path)
+    if not path.exists() and Path(str(path) + '.zip').exists():
+        path = Path(str(path) + '.zip')
+    if path.suffix != '.zip':
+        return path
+    z = zipfile.ZipFile(path)
+    names = [n for n in z.namelist() if n.endswith('.csv') and not n.startswith('__MACOSX')]
+    if len(names) != 1:
+        raise ValueError(f'{path.name}: expected 1 CSV inside, found {names}')
+    return z.open(names[0])
+
+
 # =============================================================================
 # 1. Read raw files into one long table: hospital x column x raw text
 # =============================================================================
 print('=== Reading raw files ===')
 parts = []
 for src in SOURCES:
-    df = pd.read_csv(RAW_DIR / src['file'], dtype=str, keep_default_na=False)
+    df = pd.read_csv(open_raw(RAW_DIR / src['file']), dtype=str, keep_default_na=False)
     mid = clean_text(df[src['measure_col']])
     keep = mid.isin(src['measures'])
     df, mid = df[keep], mid[keep]
